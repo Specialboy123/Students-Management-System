@@ -1,0 +1,93 @@
+{% extends 'students/base.html' %}
+{% block content %}
+    <h3 class="mt-4">
+        <i class="fa-solid fa-list"></i> All Students
+    </h3>
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Student Number</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Field of Study</th>
+                <th>GPA</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.student_number }}</td>
+                <td>{{ student.first_name }}</td>
+                <td>{{ student.last_name }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.field_of_study }}</td>
+                <td>{{ student.gpa }}</td>
+                <td>
+                    <a href="{% url 'view_student' student.id %}" class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#viewStudentModal-{{ student.id }}">
+                        <i class="fa-solid fa-eye"></i> View
+                    </a>
+                    <!-- Modal-View-->
+                    <div class="modal fade" id="viewStudentModal-{{ student.id }}" tabindex="-1" role="dialog" aria-labelledby="viewStudentModalLabel-{{ student.id }}" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Student: {{ student.first_name }} {{ student.last_name }}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true"></span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <ul class="list_unstyled">
+                                        <li><strong>Student Number:</strong> {{ student.student_number }}</li>
+                                        <li><strong>First Name:</strong> {{ student.first_name }}</li>
+                                        <li><strong>Last Name:</strong> {{ student.last_name }}</li>
+                                        <li><strong>Email:</strong> {{ student.email }}</li>
+                                        <li><strong>Field of Study:</strong> {{ student.field_of_study }}</li>
+                                        <li><strong>GPA:</strong> {{ student.gpa }}</li>
+                                    </ul>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="{% url 'edit_student' student.student_number %}" class="btn btn-warning btn-sm">
+                        <i class="fa-solid fa-edit"></i> Edit
+                    </a>
+                    <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteStudentModal-{{ student.id }}">
+                        <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                    <!-- Modal-Delete -->
+                    <div class="modal fade" id="deleteStudentModal-{{ student.id }}" tabindex="-1" role="dialog" aria-labelledby="myModalLabl2" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Delete Student: {{ student.first_name }} {{ student.last_name }}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true"></span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+
+                                    <p>Are you sure you want to delete this student?</p>
+                                </div>
+                                <div class="modal-footer">
+                                    <form method="post" action="{% url 'delete_student' student.student_number %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-danger">Delete</button>
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
